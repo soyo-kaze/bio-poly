@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --bg-starch: #f6f3ec;
+  --bg-kraft: #ebe4d6;
+  --ink-soil: #1b211a;
+  --ink-husk: #5a6157;
+  --brand-moss: #255238;
+  --brand-moss-deep: #1b3e2a;
+  --accent-clay: #c25e32;
+  --accent-clay-ink: #9e431b;
+  --border-fiber: #d6cebe;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-starch: var(--bg-starch);
+  --color-kraft: var(--bg-kraft);
+  --color-soil: var(--ink-soil);
+  --color-husk: var(--ink-husk);
+  --color-moss: var(--brand-moss);
+  --color-clay: var(--accent-clay);
+  --color-clay-ink: var(--accent-clay-ink);
+  --color-fiber: var(--border-fiber);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-industrial: 4px;
+  --radius-card: 6px;
+  --radius-panel: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--ink-husk) var(--bg-kraft);
+    scrollbar-width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-starch);
+    color: var(--ink-soil);
+    font-family: var(--font-sans);
+    accent-color: var(--brand-moss);
+    caret-color: var(--brand-moss);
+    overflow-x: clip;
+  }
+
+  /* Subtle 0.03 opacity starch-paper grain overlay across the viewport */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='starchNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23starchNoise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: var(--brand-moss);
+    color: var(--bg-starch);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-moss);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+dialog.quote-drawer-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.quote-drawer-dialog::backdrop {
+  background-color: rgba(27, 33, 26, 0.44);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition: opacity 240ms var(--ease-out);
+}
+
+dialog.quote-drawer-dialog[data-state="closed"]::backdrop {
+  opacity: 0;
+  transition-duration: 180ms;
+}
+
+dialog.quote-drawer-dialog[data-state="open"]::backdrop {
+  opacity: 1;
+}
+
+dialog.size-modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.size-modal-dialog::backdrop {
+  background-color: rgba(27, 33, 26, 0.44);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-panel {
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  @starting-style {
+    .mobile-nav-panel {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}

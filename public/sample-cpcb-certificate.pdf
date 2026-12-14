@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 525 >>
+stream
+BT
+/F1 16 Tf
+50 750 Td
+(PrakritiFold Compostables - Sample Compliance Certificate) Tj
+/F1 11 Tf
+0 -28 Td
+(TEMPLATE PLACEHOLDER DOCUMENT FOR PRE-PRODUCTION DEMO) Tj
+0 -22 Td
+(CPCB Certificate No.: CPCB/PWM/2026/DEMO-0419) Tj
+0 -18 Td
+(Standard: IS/ISO 17088:2021 & CIPET Tested) Tj
+0 -18 Td
+(GSTIN: 29AABCP0000A1Z5) Tj
+0 -18 Td
+(Plant: Plot No. 42, Phase-II Industrial Area, Jigani Link Road, Bengaluru 560105) Tj
+0 -24 Td
+(Replace public/sample-cpcb-certificate.pdf with your official CPCB certificate before go-live.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000816 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+886
+%%EOF
